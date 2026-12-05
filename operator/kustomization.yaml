@@ -5,4 +5,4 @@ namespace: knative-operator
 
 resources:
   - namespace.yaml
-  - https://github.com/knative/operator/releases/download/knative-v1.13.3/operator.yaml
+  - https://github.com/knative/operator/releases/download/knative-v1.24.2/operator.yaml
