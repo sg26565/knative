@@ -2,5 +2,19 @@
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
     "config:recommended"
+  ],
+  "customManagers": [
+    {
+      "customType": "regex",
+      "description": "Knative-Manifeste aus GitHub-Releases in kustomization.yaml (Tags heißen knative-vX.Y.Z)",
+      "managerFilePatterns": [
+        "/(^|/)kustomization\\.ya?ml$/"
+      ],
+      "matchStrings": [
+        "https://github\\.com/(?<depName>knative/[^/\\s]+)/releases/download/knative-(?<currentValue>v[^/\\s]+)/"
+      ],
+      "datasourceTemplate": "github-releases",
+      "extractVersionTemplate": "^knative-(?<version>v.+)$"
+    }
   ]
 }
